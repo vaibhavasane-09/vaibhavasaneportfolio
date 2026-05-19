@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Vaibhav Asane Portfolio</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: #09090b;
+      color: white;
+      font-family: Arial, sans-serif;
+      overflow-x: hidden;
+    }
+
+    ::selection {
+      background: white;
+      color: black;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(circle at top left,
+          rgba(255,255,255,0.06),
+          transparent 30%),
+        radial-gradient(circle at bottom right,
+          rgba(255,255,255,0.04),
+          transparent 30%);
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    img {
+      display: block;
+    }
+
+    .gallery-image {
+      transition: all 0.4s ease;
+    }
+
+    .gallery-image:hover {
+      transform: scale(1.03);
+    }
+
+    .fade-animation {
+      animation: fadeIn 0.3s ease;
+    }
+
+    .interactive-card {
+      transition:
+        transform 0.4s ease,
+        border-color 0.4s ease,
+        box-shadow 0.4s ease;
+    }
+
+    .interactive-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(255,255,255,0.2);
+      box-shadow:
+        0 20px 60px rgba(255,255,255,0.06);
+    }
+
+    .hero-glow {
+      position: relative;
+    }
+
+    .hero-glow::after {
+      content: "";
+      position: absolute;
+      width: 300px;
+      height: 300px;
+      background: rgba(255,255,255,0.06);
+      filter: blur(120px);
+      top: -100px;
+      right: -80px;
+      z-index: -1;
+    }
+
+    .contact-link {
+      transition: all 0.3s ease;
+    }
+
+    .contact-link:hover {
+      color: white;
+      transform: translateX(4px);
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: scale(0.95);
+      }
+
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+  <!-- TOP NAVBAR -->
+
+  <header class="fixed top-0 left-0 w-full z-40 backdrop-blur-xl bg-black/30 border-b border-zinc-800">
+
+    <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+
+      <div class="text-2xl font-bold tracking-wide">
+
+        <span class="text-white">VAIBHAV ASANE</span>
+        <span class="text-zinc-500">.</span>
+
+      </div>
+
+      <nav class="hidden md:flex items-center gap-8 text-sm text-zinc-400">
+
+        <a href="#" class="hover:text-white transition">Home</a>
+        <a href="#projects" class="hover:text-white transition">Projects</a>
+        <a href="#contact" class="hover:text-white transition">Contact</a>
+
+      </nav>
+
+    </div>
+
+  </header>
+
+  <!-- HERO -->
+
+  <section class="max-w-6xl mx-auto px-6 pt-40 pb-24">
+
+    <div class="grid lg:grid-cols-2 gap-14 items-center">
+
+      <div>
+
+        <p class="uppercase tracking-[0.3em] text-zinc-500 text-sm mb-5">
+          Engineering Thought Profile
+        </p>
+
+        <h1 class="text-5xl lg:text-7xl font-bold leading-tight mb-8">
+          Understanding how
+          <span class="text-zinc-400"> products, processes,</span>
+          <br />
+          and machines interact.
+        </h1>
+
+        <p class="text-zinc-400 text-lg leading-relaxed max-w-2xl mb-10">
+          Food Technology graduate exploring manufacturing systems,
+          process engineering, sustainable packaging,
+          and industrial machinery.
+        </p>
+
+        <div class="flex flex-wrap gap-4">
+
+          <a href="#projects">
+
+            <button
+              class="px-6 py-3 rounded-2xl bg-white text-black font-medium hover:scale-105 transition duration-300">
+
+              View Projects
+
+            </button>
+
+          </a>
+
+          <a href="#contact">
+
+            <button
+              class="px-6 py-3 rounded-2xl border border-zinc-700 hover:border-white hover:bg-white hover:text-black transition duration-300">
+
+              Contact
+
+            </button>
+
+          </a>
+
+        </div>
+
+      </div>
+
+      <!-- HERO IMAGE -->
+
+      <div class="bg-zinc-900/80 border border-zinc-800 rounded-3xl p-8 shadow-2xl hero-glow interactive-card backdrop-blur-xl">
+
+        <div
+          class="aspect-video rounded-2xl overflow-hidden border border-zinc-700 cursor-pointer"
+          onclick="openGallery('vibrating-screen',1)">
+
+          <img
+            src="images/vibrating-screen-1.jpg"
+            alt="Vibrating Screen"
+            class="w-full h-full object-cover gallery-image">
+
+        </div>
+
+        <div class="mt-8 grid grid-cols-2 gap-4">
+
+          <div class="bg-zinc-950 rounded-2xl p-5 border border-zinc-800">
+
+            <p class="text-3xl font-bold">9 Months</p>
+
+            <p class="text-zinc-500 mt-1 text-sm">
+              3D Design & Modeling Exposure
+            </p>
+
+          </div>
+
+          <div class="bg-zinc-950 rounded-2xl p-5 border border-zinc-800">
+
+            <p class="text-3xl font-bold">Research</p>
+
+            <p class="text-zinc-500 mt-1 text-sm">
+              Sustainable Packaging Focus
+            </p>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- THINKING -->
+
+  <section class="border-t border-zinc-800">
+
+    <div class="max-w-5xl mx-auto px-6 py-24">
+
+      <p class="uppercase tracking-[0.3em] text-zinc-500 text-sm mb-5">
+        How I Think
+      </p>
+
+      <h2 class="text-4xl font-bold mb-10">
+        I am interested in systems, not isolated tasks.
+      </h2>
+
+      <div class="space-y-6 text-zinc-400 text-lg leading-relaxed">
+
+        <p>
+          My curiosity naturally moved beyond traditional food technology
+          boundaries. While exploring packaging research and machinery
+          modeling, I realized that manufacturing efficiency is shaped by
+          how products, processes, and machines interact together.
+        </p>
+
+        <p>
+          I learn broadly in the beginning to understand the complete
+          ecosystem. Once I identify high-impact areas, I go deeper into
+          solving practical engineering and operational problems.
+        </p>
+
+        <p>
+          I enjoy environments where learning speed, observation,
+          and problem-solving matter more than repetitive execution.
+        </p>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- PROJECTS -->
+
+  <section id="projects" class="border-t border-zinc-800 bg-zinc-900/30">
+
+    <div class="max-w-6xl mx-auto px-6 py-24">
+
+      <div class="mb-14">
+
+        <p class="uppercase tracking-[0.3em] text-zinc-500 text-sm mb-4">
+          Selected Work
+        </p>
+
+        <h2 class="text-4xl font-bold">
+          Projects & Exploration
+        </h2>
+
+      </div>
+
+      <!-- PROJECT 1 -->
+
+      <div
+        class="grid lg:grid-cols-2 gap-8 bg-zinc-950/80 border border-zinc-800 rounded-3xl p-8 mb-10 interactive-card backdrop-blur-xl">
+
+        <div>
+
+          <p class="text-zinc-500 mb-3">Industry Exposure</p>
+
+          <h3 class="text-3xl font-semibold mb-6">
+            Vibrating Screen Design
+          </h3>
+
+          <div
+            class="aspect-video rounded-2xl overflow-hidden border border-zinc-800 cursor-pointer"
+            onclick="openGallery('vibrating-screen',1)">
+
+            <img
+              src="images/vibrating-screen-1.jpg"
+              alt="Vibrating Screen"
+              class="w-full h-full object-cover gallery-image">
+
+          </div>
+
+        </div>
+
+        <div class="space-y-7">
+
+          <div>
+
+            <h4 class="font-semibold text-xl mb-3">Problem</h4>
+
+            <p class="text-zinc-400 leading-relaxed">
+              Industrial food processing systems require reliable screening
+              solutions that maintain hygiene, vibration stability,
+              and continuous throughput efficiency.
+            </p>
+
+          </div>
+
+          <div>
+
+            <h4 class="font-semibold text-xl mb-3">
+              Thinking Process
+            </h4>
+
+            <p class="text-zinc-400 leading-relaxed">
+              While modeling vibrating screen systems, I explored how
+              structural design, vibration dynamics, maintenance access,
+              and production flow interact together.
+            </p>
+
+          </div>
+
+          <div>
+
+            <h4 class="font-semibold text-xl mb-3">
+              Key Learning
+            </h4>
+
+            <p class="text-zinc-400 leading-relaxed">
+              Good machinery design improves not only performance
+              but also operator efficiency and process reliability.
+            </p>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- PROJECT 2 -->
+
+      <div
+        class="grid lg:grid-cols-2 gap-8 bg-zinc-950/80 border border-zinc-800 rounded-3xl p-8 mb-10 interactive-card backdrop-blur-xl">
+
+        <div>
+
+          <p class="text-zinc-500 mb-3">Machinery Modeling</p>
+
+          <h3 class="text-3xl font-semibold mb-6">
+            Belt Conveyor System
+          </h3>
+
+          <div
+            class="aspect-video rounded-2xl overflow-hidden border border-zinc-800 cursor-pointer"
+            onclick="openGallery('belt-conveyor',1)">
+
+            <img
+              src="images/belt-conveyor-1.jpg"
+              alt="Belt Conveyor"
+              class="w-full h-full object-cover gallery-image">
+
+          </div>
+
+        </div>
+
+        <div class="space-y-7">
+
+          <div>
+
+            <h4 class="font-semibold text-xl mb-3">Problem</h4>
+
+            <p class="text-zinc-400 leading-relaxed">
+              Conveyor systems must balance throughput,
+              hygiene standards, structural strength,
+              and production continuity.
+            </p>
+
+          </div>
+
+          <div>
+
+            <h4 class="font-semibold text-xl mb-3">
+              Thinking Process
+            </h4>
+
+            <p class="text-zinc-400 leading-relaxed">
+              Modeling conveyor systems helped me understand
+              production line integration and material movement efficiency.
+            </p>
+
+          </div>
+
+          <div>
+
+            <h4 class="font-semibold text-xl mb-3">
+              Key Learning
+            </h4>
+
+            <p class="text-zinc-400 leading-relaxed">
+              Even simple machinery affects operational efficiency
+              at a systems level.
+            </p>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- PROJECT 3 -->
+
+      <div
+        class="grid lg:grid-cols-2 gap-8 bg-zinc-950/80 border border-zinc-800 rounded-3xl p-8 interactive-card backdrop-blur-xl">
+
+        <div>
+
+          <p class="text-zinc-500 mb-3">Industrial Equipment</p>
+
+          <h3 class="text-3xl font-semibold mb-6">
+            Vibrating Feeder
+          </h3>
+
+          <div
+            class="aspect-video rounded-2xl overflow-hidden border border-zinc-800 cursor-pointer"
+            onclick="openGallery('vibrating-feeder',1)">
+
+            <img
+              src="images/vibrating-feeder-1.jpg"
+              alt="Vibrating Feeder"
+              class="w-full h-full object-cover gallery-image">
+
+          </div>
+
+        </div>
+
+        <div class="space-y-7">
+
+          <div>
+
+            <h4 class="font-semibold text-xl mb-3">Problem</h4>
+
+            <p class="text-zinc-400 leading-relaxed">
+              Feeding systems must ensure consistent material flow
+              while minimizing process interruptions.
+            </p>
+
+          </div>
+
+          <div>
+
+            <h4 class="font-semibold text-xl mb-3">
+              Thinking Process
+            </h4>
+
+            <p class="text-zinc-400 leading-relaxed">
+              I explored how vibration control and structural balance
+              affect feeding efficiency and downstream production stability.
+            </p>
+
+          </div>
+
+          <div>
+
+            <h4 class="font-semibold text-xl mb-3">
+              Key Learning
+            </h4>
+
+            <p class="text-zinc-400 leading-relaxed">
+              Small design choices can significantly improve process flow
+              consistency in industrial systems.
+            </p>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- CONTACT -->
+
+  <section id="contact" class="border-t border-zinc-800">
+
+    <div class="max-w-6xl mx-auto px-6 py-24">
+
+      <div class="grid lg:grid-cols-2 gap-14 items-start">
+
+        <div>
+
+          <p class="uppercase tracking-[0.3em] text-zinc-500 text-sm mb-5">
+            Contact
+          </p>
+
+          <h2 class="text-4xl lg:text-5xl font-bold mb-8 leading-tight">
+            Let's build meaningful engineering solutions.
+          </h2>
+
+          <p class="text-zinc-400 text-lg leading-relaxed max-w-xl">
+            Interested in industrial design, manufacturing systems,
+            process engineering, or collaboration opportunities.
+          </p>
+
+        </div>
+
+        <div class="bg-zinc-950/80 border border-zinc-800 rounded-3xl p-8 backdrop-blur-xl interactive-card">
+
+          <div class="space-y-6">
+
+            <div>
+
+              <p class="text-zinc-500 text-sm mb-2">
+                Email
+              </p>
+
+              <a
+                href="mailto:vaibhavasane084@gmail.com"
+                class="text-xl font-medium contact-link inline-block">
+
+                vaibhavasane084@gmail.com
+
+              </a>
+
+            </div>
+
+            <div>
+
+              <p class="text-zinc-500 text-sm mb-2">
+                Phone
+              </p>
+
+              <a
+                href="tel:+918010256793"
+                class="text-xl font-medium contact-link inline-block">
+
+                +91 80102 56793
+              </a>
+
+            </div>
+
+            <div>
+
+              <p class="text-zinc-500 text-sm mb-2">
+                Location
+              </p>
+
+              <p class="text-xl font-medium">
+                Pune, Maharashtra
+              </p>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- FOOTER -->
+
+  <footer class="border-t border-zinc-800">
+
+    <div class="max-w-6xl mx-auto px-6 py-8 flex flex-col md:flex-row items-center justify-between gap-4">
+
+      <p class="text-zinc-500 text-sm">
+        © 2026 Vaibhav. All Rights Reserved.
+      </p>
+
+      <p class="text-zinc-600 text-sm">
+        Designed & Built with Precision.
+      </p>
+
+    </div>
+
+  </footer>
+
+  <!-- IMAGE POPUP -->
+
+  <div
+    id="galleryModal"
+    class="fixed inset-0 bg-black/85 backdrop-blur-md hidden items-center justify-center z-50 p-6">
+
+    <button
+      onclick="closeGallery()"
+      class="absolute top-6 right-6 text-white text-5xl z-50 hover:scale-110 transition">
+
+      ×
+
+    </button>
+
+    <button
+      onclick="prevImage()"
+      class="absolute left-5 text-white text-6xl z-50 hover:scale-110 transition">
+
+      ‹
+
+    </button>
+
+    <img
+      id="galleryImage"
+      src=""
+      class="max-w-5xl w-full max-h-[85vh] object-contain rounded-3xl shadow-2xl fade-animation">
+
+    <button
+      onclick="nextImage()"
+      class="absolute right-5 text-white text-6xl z-50 hover:scale-110 transition">
+
+      ›
+
+    </button>
+
+  </div>
+
+  <!-- SCRIPT -->
+
+  <script>
+
+    let currentProject = "";
+    let currentImage = 1;
+    let totalImages = 4;
+
+    function openGallery(project, imageNumber) {
+
+      currentProject = project;
+      currentImage = imageNumber;
+
+      updateGalleryImage();
+
+      const modal = document.getElementById("galleryModal");
+
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeGallery() {
+
+      const modal = document.getElementById("galleryModal");
+
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+
+      document.body.style.overflow = "auto";
+    }
+
+    function updateGalleryImage() {
+
+      const image = document.getElementById("galleryImage");
+
+      image.classList.remove("fade-animation");
+
+      void image.offsetWidth;
+
+      image.src =
+        `images/${currentProject}-${currentImage}.jpg`;
+
+      image.classList.add("fade-animation");
+    }
+
+    function nextImage() {
+
+      currentImage++;
+
+      if (currentImage > totalImages) {
+        currentImage = 1;
+      }
+
+      updateGalleryImage();
+    }
+
+    function prevImage() {
+
+      currentImage--;
+
+      if (currentImage < 1) {
+        currentImage = totalImages;
+      }
+
+      updateGalleryImage();
+    }
+
+    document
+      .getElementById("galleryModal")
+      .addEventListener("click", function (e) {
+
+        if (e.target.id === "galleryModal") {
+          closeGallery();
+        }
+
+      });
+
+    document.addEventListener("keydown", function (e) {
+
+      const modal =
+        document.getElementById("galleryModal");
+
+      if (!modal.classList.contains("hidden")) {
+
+        if (e.key === "ArrowRight") {
+          nextImage();
+        }
+
+        if (e.key === "ArrowLeft") {
+          prevImage();
+        }
+
+        if (e.key === "Escape") {
+          closeGallery();
+        }
+
+      }
+
+    });
+
+  </script>
+
+</body>
+
+</html>
